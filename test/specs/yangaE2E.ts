@@ -1,5 +1,5 @@
 describe ('yangamarket web application, E2E', () => {
-    it.skip ('verify yangamarket homepage', async () => {
+    it ('verify yangamarket homepage', async () => {
         await browser.url('https://www.yangamarket.co.uk/');
         await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
     });
@@ -39,9 +39,110 @@ describe ('yangamarket web application, E2E', () => {
         await browser.pause(3000);
         const createAccSubmitBtn = await $('//button[@class="press h-14 w-full rounded-full text-[17px] font-bold disabled:opacity-60"]');
         await createAccSubmitBtn.click();
+        await browser.pause(3000);    
+   });
+   it ('verify login works', async () => {
+        await browser.url('https://www.yangamarket.co.uk/');
+        await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
         await browser.pause(3000);
-
-
-
+        const loginBtn = await $('//a[text()="Log in"]');
+        await loginBtn.click();
+        await browser.pause(3000);
+        const email = await $('//input[@id="email"]');
+        await email.setValue('yangatest@gmail.com');
+        await browser.pause(3000);
+        const password = await $('//input[@id="password"]');
+        await password.setValue('Tonyvicky1999@');
+        await browser.pause(3000);
+        const loginSubmitBtn = await $('//button[@class="press h-14 w-full rounded-full text-[17px] font-bold disabled:opacity-60"]');
+        await loginSubmitBtn.click();
+        await browser.pause(5000);
+   });
+   it ('verify search blog works', async () => {
+        await browser.url('https://www.yangamarket.co.uk/');
+        await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
+        await browser.pause(3000);
+        const search = await $('//input[@id="_R_pjb_-q"]');
+        await search.setValue('laptop');
+        await browser.pause(3000);
+        const searchBtn = await $('//span[@class="max-sm:sr-only"]');
+        await searchBtn.click();
+        await browser.pause(8000);
+   });
+   it ('verify add to cart works', async () => {
+        await browser.url('https://www.yangamarket.co.uk/');
+        await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
+        await browser.pause(3000);
+        const search = await $('//input[@id="_R_pjb_-q"]');
+        await search.setValue('Gaming Controller');
+        await browser.pause(3000);
+        const searchBtn = await $('//span[@class="max-sm:sr-only"]');
+        await searchBtn.click();
+        await browser.pause(5000);
+        //const product = await $('//a[@class="hover:underline underline-offset-2"]')
+        //await product.scrollIntoView();
+        //await expect(product).toHaveText('GAMESIR T7 Wired Gaming Controller for Xbox One & Series X-S - Ruby Red');
+        const addToCartBtn = await $$('//button[@class="btn btn-accent w-full text-sm"]');
+        await addToCartBtn[0].scrollIntoView();
+        await browser.pause(5000);
+        await addToCartBtn[0].click();
+        await browser.pause(5000);
+        const cartBtn = await $('.ym-cart-count');
+        await cartBtn.click();
+        await browser.pause(5000);
+    });
+    it ('verify login works', async () => {
+        await browser.url('https://www.yangamarket.co.uk/');
+        await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
+        await browser.pause(3000);
+        const loginBtn = await $('//a[text()="Log in"]');
+        await loginBtn.click();
+        await browser.pause(3000);
+        const email = await $('//input[@id="email"]');
+        await email.setValue('yangatest@gmail.com');
+        await browser.pause(3000);
+        const password = await $('//input[@id="password"]');
+        await password.setValue('Tonyvicky1999@');
+        await browser.pause(3000);
+        const loginSubmitBtn = await $('//button[@class="press h-14 w-full rounded-full text-[17px] font-bold disabled:opacity-60"]');
+        await loginSubmitBtn.click();
+        await browser.pause(3000);  
+        const settingMenu = await $('//a[text()="Settings & addresses"]');
+        await settingMenu.scrollIntoView();
+        await browser.pause(2000);
+        await settingMenu.click();
+        await browser.pause(3000);
+        const password2 = await $('//input[@class="ym-field mt-1 w-full"]');
+        await password2.scrollIntoView();
+        await browser.pause(2000);
+        await password2.setValue('Tonyvicky1999@');
+        const checkbox = await $('//label[text()=" I understand my account will be deleted for good"]');
+        await checkbox.scrollIntoView();
+        await browser.pause(2000);
+        await checkbox.click();
+        await browser.pause(3000);
+        const deleteAccBtn = await $('//button[text()="Delete my account"]');
+        await deleteAccBtn.click();
+        await browser.pause(3000);   
+    });
+    it ('verify delete account worked', async () => {
+        await browser.url('https://www.yangamarket.co.uk/');
+        await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
+        await browser.pause(3000);
+        const loginBtn = await $('//a[text()="Log in"]');
+        await loginBtn.click();
+        await browser.pause(3000);
+        const email = await $('//input[@id="email"]');
+        await email.setValue('yangatest@gmail.com');
+        await browser.pause(3000);
+        const password = await $('//input[@id="password"]');
+        await password.setValue('Tonyvicky1999@');
+        await browser.pause(3000);
+        const loginSubmitBtn = await $('//button[@class="press h-14 w-full rounded-full text-[17px] font-bold disabled:opacity-60"]');
+        await loginSubmitBtn.click();
+        await browser.pause(3000);
+        const errorMsg = await $('//p[@role="alert"]');
+        await expect(errorMsg).toHaveText('Invalid email or password.');
+        await browser.pause(3000);
     })
 }) 
