@@ -112,10 +112,9 @@ describe ('yangamarket web application, E2E', () => {
         await browser.pause(2000);
         await settingMenu.click();
         await browser.pause(3000);
-        const password2 = await $('//input[@class="ym-field mt-1 w-full"]');
-        await password2.scrollIntoView();
+        await password.scrollIntoView();
         await browser.pause(2000);
-        await password2.setValue('Tonyvicky1999@');
+        await password.setValue('Tonyvicky1999@');
         const checkbox = await $('//label[text()=" I understand my account will be deleted for good"]');
         await checkbox.scrollIntoView();
         await browser.pause(2000);
@@ -125,7 +124,7 @@ describe ('yangamarket web application, E2E', () => {
         await deleteAccBtn.click();
         await browser.pause(3000);   
     });
-    it ('verify delete account worked', async () => {
+    it ('verify deleted account', async () => {
         await browser.url('https://www.yangamarket.co.uk/');
         await expect(browser).toHaveTitle('YangaMarket — Shop the UK. Pay in Naira.');
         await browser.pause(3000);
@@ -142,7 +141,7 @@ describe ('yangamarket web application, E2E', () => {
         await loginSubmitBtn.click();
         await browser.pause(3000);
         const errorMsg = await $('//p[@role="alert"]');
-        await expect(errorMsg).toHaveText('Invalid email or password.');
+        await expect(errorMsg).toH aveText('Invalid email or password.');
         await browser.pause(3000);
     })
 }) 
