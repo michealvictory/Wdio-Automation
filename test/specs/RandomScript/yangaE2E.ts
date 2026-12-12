@@ -141,7 +141,7 @@ describe ('yangamarket web application, E2E', () => {
         await loginSubmitBtn.click();
         await browser.pause(3000);
         const errorMsg = await $('//p[@role="alert"]');
-        await expect(errorMsg).toH aveText('Invalid email or password.');
+        await expect(errorMsg).toHaveText('Invalid email or password.');
         await browser.pause(3000);
     })
 }) 
